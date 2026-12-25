@@ -259,36 +259,33 @@
   <!-- 8. BPMN -->
   <section class="slide">
     <div class="slide-num">8 / 10</div>
-    <h2><span class="step">8</span>BPMN-схемы: процесс разработки и ведение проекта</h2>
-    <p class="lead">Два уровня: спринтовый цикл «задача → релиз → разбор метрик» и высокоуровневое ведение проекта (этапы 0–3, шлюзы M0–M4)</p>
-    <div class="lane"><div class="lane-name">Проект-<br>менеджер</div><div class="lane-tasks"><span class="task">Старт спринта</span><span class="arrow">→</span><span class="task">Приоритизация бэклога (D1/D7/D14)</span><span class="arrow">→</span><span class="task">Планирование спринта</span><span class="arrow">→</span><span class="task gateway">Требования утверждены?</span><span class="arrow">→</span><span class="task">Разбор метрик</span><span class="arrow">→</span><span class="task">Задача закрыта ✓</span></div></div>
-    <div class="lane"><div class="lane-name">Аналитик</div><div class="lane-tasks"><span class="task">Уточнение требований</span><span class="arrow">→</span><span class="task">ТЗ и user stories с критериями</span></div></div>
-    <div class="lane"><div class="lane-name">Backend</div><div class="lane-tasks"><span class="task">API и бизнес-логика</span><span class="arrow">→</span><span class="task">Код-ревью, юнит-тесты</span><span class="arrow">→</span><span class="task">Исправление дефектов</span></div></div>
-    <div class="lane"><div class="lane-name">Frontend</div><div class="lane-tasks"><span class="task">UI: мобайл, веб-панель</span><span class="arrow">→</span><span class="task">Код-ревью</span><span class="arrow">→</span><span class="task">Исправление дефектов</span></div></div>
-    <div class="lane"><div class="lane-name">DevOps</div><div class="lane-tasks"><span class="task">CI: сборка, тестовый стенд</span><span class="arrow">→</span><span class="task">CD: прод</span><span class="arrow">→</span><span class="task gateway">Прод стабилен?</span><span class="arrow">→</span><span class="task">Откат релиза</span><span class="arrow">→</span><span class="task">Мониторинг</span></div></div>
-    <div class="lane"><div class="lane-name">Тестировщик</div><div class="lane-tasks"><span class="task">Тестирование по критериям</span><span class="arrow">→</span><span class="task gateway">Дефекты?</span><span class="arrow">→</span><span class="task">Баг-репорты</span><span class="arrow">→</span><span class="task">Smoke-тест</span></div></div>
-    <p class="flow-note">Шлюз «требования утверждены? — нет» → возврат аналитику. Шлюз «дефекты найдены? — да» → баг-репорты в разработку. Шлюз «прод стабилен? — нет» → откат релиза. Процесс цикличен: разбор метрик пополняет бэклог.</p>
-    <h3 style="margin-top:26px">Уровень проекта: ведение FitLink (этапы 0–3 и шлюзы M0–M4)</h3>
+    <h2><span class="step">8</span>BPMN: ведение проекта FitLink (высокий уровень)</h2>
+    <p class="lead">Схема управления всем проектом от инициации до устойчивой эксплуатации: крупные задачи этапов 0–3 и шлюзы-критерии между ними</p>
+    <h3>Главный поток · Пул: Проект-менеджер</h3>
     <div class="stage-flow">
       <span class="task">Инициация проекта</span><span class="arrow">→</span>
       <span class="task">Бюджет, команда, план этапов 0–3</span><span class="arrow">→</span>
-      <span class="task">Этап 0 · Discovery</span><span class="arrow">→</span>
+      <span class="task">Продуктовое ТЗ MVP и вехи M0–M4</span><span class="arrow">→</span>
       <span class="task gateway">M0: Discovery пройден?</span><span class="arrow">→</span>
-      <span class="task">Этап 1 · MVP</span><span class="arrow">→</span>
       <span class="task gateway">M1: бета достигла целей?</span><span class="arrow">→</span>
-      <span class="task">Этап 2 · Геймификация</span><span class="arrow">→</span>
-      <span class="task gateway">M2: публичный запуск?</span><span class="arrow">→</span>
-      <span class="task">Этап 3 · AI и B2B</span><span class="arrow">→</span>
+      <span class="task gateway">M2: публичный запуск состоялся?</span><span class="arrow">→</span>
       <span class="task gateway">M4: B2B-контракт подписан?</span><span class="arrow">→</span>
       <span class="task">Проект в устойчивой эксплуатации ✓</span>
     </div>
-    <p class="flow-note">При ответе «Нет» на шлюзе команда корректирует текущий этап (исследования, бэклог по данным беты, механики после A/B, B2B-оффер), а не начинает следующий.</p>
-    <table style="margin-top:12px">
-      <tr><th>Этап</th><th>ПМ</th><th>Аналитик</th><th>Backend</th><th>Frontend</th><th>QA</th><th>DevOps</th></tr>
-      <tr><td><b>0. Discovery</b></td><td>Бюджет, команда, ТЗ MVP</td><td>Интервью 15–20, бенчмаркинг, CJM</td><td>—</td><td>Прототип ключевого сценария</td><td>Юзабилити-тесты</td><td>Инфраструктура, CI/CD</td></tr>
-      <tr><td><b>1. MVP</b></td><td>Вехи, бета-запуск</td><td>Дашборд D1/D7/D14</td><td>API, стрики, офлайн-синхронизация, соцслой</td><td>Мобильный клиент, офлайн, лента</td><td>Тест-планы, бета 200–500</td><td>Стенд, мониторинг, релизы беты</td></tr>
-      <tr><td><b>2. Геймификация</b></td><td>Публичный запуск</td><td>A/B-платформа, эксперименты</td><td>Лиги, сезоны, battle pass, анти-чит</td><td>UI лиг, групп, залов, рекордов</td><td>Регресс механик</td><td>Масштабирование</td></tr>
-      <tr><td><b>3. AI и B2B</b></td><td>Пилоты с сетями, контракт</td><td>Анализ пилотов, юнит-экономика</td><td>Панель тренера, биллинг, AI-сервисы</td><td>UI AI-фич, веб-панель тренера</td><td>Приёмка AI-фич и пилотов</td><td>ML-инфраструктура</td></tr>
+    <p class="flow-note">Ответ «Нет» на шлюзе → корректировка текущего этапа и возврат в работу: M0 → корректировка приоритетов Discovery; M1 → корректировка бэклога по данным беты; M2 → пересборка механик после A/B; M4 → доработка B2B-оффера.</p>
+    <h3 style="margin-top:22px">Пулы ролей и их задачи по этапам</h3>
+    <div class="lane"><div class="lane-name">Аналитик</div><div class="lane-tasks"><span class="task">Этап 0: интервью 15–20, бенчмаркинг 6 конкурентов, CJM</span><span class="task">Этап 1: дашборд метрик D1/D7/D14, разбор беты</span><span class="task">Этап 2: A/B-платформа и эксперименты над механиками</span></div></div>
+    <div class="lane"><div class="lane-name">Backend</div><div class="lane-tasks"><span class="task">Этап 1: API, стрики, ачивки, офлайн-синхронизация, соцслой</span><span class="task">Этап 2: лиги, сезоны, battle pass, анти-чит, геосообщества</span><span class="task">Этап 3: панель тренера, биллинг Pro Team, интеграции здоровья, AI-сервисы</span></div></div>
+    <div class="lane"><div class="lane-name">Frontend</div><div class="lane-tasks"><span class="task">Этап 0: прототип сценария «тренировка–челлендж–лига»</span><span class="task">Этап 1: мобильный клиент — ввод подходов, офлайн, виджеты, лента друзей</span><span class="task">Этап 2: UI лиг, групп, залов, личных рекордов</span><span class="task">Этап 3: UI AI-анализа техники и веб-панель тренера</span></div></div>
+    <div class="lane"><div class="lane-name">DevOps</div><div class="lane-tasks"><span class="task">Этап 0: инфраструктура CI/CD, окружения</span><span class="task">Этап 1: тестовый стенд, мониторинг, алерты, релизы беты</span><span class="task">Этап 3: ML-инфраструктура, on-device, здоровье-интеграции</span></div></div>
+    <div class="lane"><div class="lane-name">Тестировщик</div><div class="lane-tasks"><span class="task">Этап 1: тест-планы, приёмка, закрытая бета 200–500</span><span class="task">Этап 2: регресс лиг, челленджей, анти-чита</span><span class="task">Этап 3: приёмка AI-фич и B2B-пилотов</span></div></div>
+    <h3 style="margin-top:22px">Критерии шлюзов</h3>
+    <table>
+      <tr><th>Шлюз</th><th>Условие «Да»</th><th>Действие при «Нет»</th></tr>
+      <tr><td><b>M0: Discovery пройден</b></td><td>Подписанное ТЗ, протестированный прототип, 2–3 зала-партнёра</td><td>Доработка исследований и ТЗ, возврат к интервью</td></tr>
+      <tr><td><b>M1: бета достигла целей</b></td><td>D14 ≥ 25%, ≥40% пользователей с ≥1 другом</td><td>Итерации по отзывам, пересборка бэклога</td></tr>
+      <tr><td><b>M2: запуск состоялся</b></td><td>D14 ≥ 35%, completion челленджей ≥ 60%, ≥40% регистраций по приглашениям</td><td>Пересборка гейм-механик по данным A/B</td></tr>
+      <tr><td><b>M4: B2B-контракт подписан</b></td><td>≥1 платный контракт с залом/сетью, Pro-конверсия ≥ 4%</td><td>Доработка B2B-оффера и пилотов</td></tr>
     </table>
   </section>
 
