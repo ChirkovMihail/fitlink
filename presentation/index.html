@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLink — презентация проекта</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --bg-card: #171e30;
+    --bg-card2: #1d2740;
+    --accent: #4f8cff;
+    --accent2: #38d9a9;
+    --accent3: #ffb454;
+    --text: #e8ecf4;
+    --text-dim: #9aa7bd;
+    --danger: #ff6b6b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+  }
+  #deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    padding: 48px 64px 80px;
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; }
+  .slide-num {
+    position: absolute; top: 20px; right: 28px;
+    color: var(--text-dim); font-size: 14px; letter-spacing: 2px;
+  }
+  h1 { font-size: 42px; line-height: 1.2; margin-bottom: 16px; }
+  h2 {
+    font-size: 30px; margin-bottom: 24px; color: var(--accent);
+    display: flex; align-items: center; gap: 14px;
+  }
+  h2 .step {
+    background: var(--accent); color: #fff; border-radius: 10px;
+    min-width: 44px; height: 44px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  h3 { font-size: 20px; margin: 18px 0 10px; color: var(--accent2); }
+  p, li { font-size: 17px; line-height: 1.55; color: var(--text); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .dim { color: var(--text-dim); }
+  .lead { font-size: 20px; color: var(--text-dim); margin-bottom: 24px; max-width: 900px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: var(--bg-card); border: 1px solid #263352;
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card h4 { font-size: 17px; margin-bottom: 8px; color: var(--accent); }
+  .card p, .card li { font-size: 14.5px; }
+  .card ul { padding-left: 18px; }
+  .tag {
+    display: inline-block; background: var(--bg-card2); color: var(--accent2);
+    border: 1px solid #2c3c60; border-radius: 20px;
+    padding: 3px 12px; font-size: 13px; margin: 2px 4px 2px 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #263352; }
+  th { color: var(--accent); font-weight: 600; }
+  td { color: var(--text); }
+  /* Титульный слайд */
+  .title-slide { justify-content: center; align-items: flex-start; }
+  .title-slide .logo {
+    font-size: 76px; font-weight: 800; letter-spacing: -2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 10px;
+  }
+  .title-slide .subtitle { font-size: 26px; color: var(--text); margin-bottom: 8px; }
+  .title-slide .author { font-size: 19px; color: var(--text-dim); margin-top: 36px; }
+  .title-slide .uvp {
+    margin-top: 28px; font-size: 20px; color: var(--accent3); font-style: italic;
+  }
+  /* BPMN */
+  .lane { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .lane .lane-name {
+    min-width: 130px; background: var(--bg-card2); border-radius: 10px;
+    padding: 10px; font-size: 13.5px; color: var(--accent2);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .lane .lane-tasks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .task {
+    background: var(--bg-card); border: 1px solid #2c3c60; border-radius: 8px;
+    padding: 7px 12px; font-size: 13px;
+  }
+  .gateway {
+    background: transparent; border: 1.5px dashed var(--accent3); color: var(--accent3);
+  }
+  .flow-note { font-size: 14px; color: var(--text-dim); margin-top: 12px; }
+  .stage-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .arrow { color: var(--text-dim); font-size: 18px; align-self: center; }
+  /* ER */
+  .er-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .er-box {
+    background: var(--bg-card); border: 1px solid #2c3c60; border-radius: 10px;
+    padding: 10px 14px; font-size: 13.5px;
+  }
+  .er-box b { color: var(--accent); display: block; margin-bottom: 4px; font-size: 14.5px; }
+  .er-box.link { border-color: var(--accent2); }
+  .er-box.link b { color: var(--accent2); }
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- 1. ТИТУЛ -->
+  <section class="slide title-slide active">
+    <div class="slide-num">1 / 10</div>
+    <div class="logo">FitLink</div>
+    <div class="subtitle">Фитнес-приложение с социальными механиками</div>
+    <p class="dim">Тренируйся в зале — соревнуясь со своей залом-командой</p>
+    <p class="uvp">«Тренируйся в зале — соревнуясь со своей залом-командой»</p>
+    <p class="author">Автор: Чирков Михаил</p>
+  </section>
+
+  <!-- 2. ПРОБЛЕМА -->
+  <section class="slide">
+    <div class="slide-num">2 / 10</div>
+    <h2><span class="step">2</span>Проблема: боли пользователей</h2>
+    <p class="lead">Почему люди бросают тренировки через 2–6 недель и как FitLink это решает</p>
+    <div class="grid g2">
+      <div class="card"><h4>😔 Бросают через 2–6 недель</h4><p>Пропуск → чувство вины → удаление приложения. Решение: стрики с «заморозкой», ачивки в день 1.</p></div>
+      <div class="card"><h4>🎧 Скучно и одиноко</h4><p>Нет соперников рядом, зал — «толпа незнакомцев». Решение: локальные лиги зала, командные челленджи.</p></div>
+      <div class="card"><h4>📉 Демотивируют лидерборды</h4><p>Новичок всегда внизу → фрустрация и уход. Решение: сегментированные лиги + личные рекорды.</p></div>
+      <div class="card"><h4>💥 Жёсткий сброс стрика</h4><p>Один пропуск обнуляет месяцы усилий. Решение: «восстановление стрика» за активность.</p></div>
+      <div class="card"><h4>🏋️ Логирование мучительно</h4><p>Ввод между подходами, плохая связь в зале. Решение: быстрый ввод (≤5 сек), офлайн-режим.</p></div>
+      <div class="card"><h4>🤝 Общение с тренером вне продукта</h4><p>Коммуникация уходит в мессенджеры. Решение: встроенный чат «тренер-клиент» (v3).</p></div>
+    </div>
+    <p class="flow-note">Исследования: ачивка в первый день → +64% к удержанию; социальные стрики на 34% длиннее одиночных (Trophy, Runify/Duolingo).</p>
+  </section>
+
+  <!-- 3. ЦЕЛЬ -->
+  <section class="slide">
+    <div class="slide-num">3 / 10</div>
+    <h2><span class="step">3</span>Цель проекта</h2>
+    <p class="lead">Главная цель — превратить одиночный спорт в совместную игру</p>
+    <div class="card" style="margin-bottom:16px">
+      <h4>🎯 Миссия FitLink</h4>
+      <p style="font-size:19px">FitLink превращает одиночный спорт в совместную игру: друзья, локальные лиги, командные челленджи и сезоны удерживают пользователя тогда, когда исчезает ранняя мотивация. Соцмеханики и геймификация — не «дополнение», а <b>ядро продукта</b>.</p>
+    </div>
+    <h3>North Star Metric</h3>
+    <p>Количество пользователей, завершивших <b>≥3 тренировки в неделю в течение 4+ недель подряд</b>.</p>
+    <h3>Позиционирование против конкурентов</h3>
+    <table>
+      <tr><th>Конкурент</th><th>Их фокус</th><th>Их слабость</th><th>Наш ход</th></tr>
+      <tr><td>Hevy / Strong / JEFIT</td><td>Логирование силовых</td><td>Слабые соцмеханики</td><td>Логер + полноценный соцслой</td></tr>
+      <tr><td>Strava</td><td>Глобальные лиги</td><td>Заточен под кардио/бег</td><td>Силовые метрики и локальность</td></tr>
+      <tr><td>Peloton / Nike Training</td><td>Контент и классы</td><td>Не для свободных залов</td><td>Для «классических» залов</td></tr>
+      <tr><td>Fitbod / Freeletics</td><td>AI-планы</td><td>Нет сообщества</td><td>AI + сообщество в одном</td></tr>
+    </table>
+    <p class="flow-note">Рынок фитнес-приложений ~$22 млрд (2026), рост 14–26% в год. Групповые механики повышают удержание на ~20%.</p>
+  </section>
+
+  <!-- 4. ЗАДАЧИ -->
+  <section class="slide">
+    <div class="slide-num">4 / 10</div>
+    <h2><span class="step">4</span>Задачи: этапы реализации</h2>
+    <p class="lead">Четыре этапа по приоритетизации MoSCoW</p>
+    <div class="grid g4">
+      <div class="card"><h4>Этап 0 · Discovery</h4><p class="dim">4–6 недель</p><ul><li>15–20 проблемных интервью</li><li>Бенчмаркинг 6 конкурентов</li><li>CJM и «aha-момент»</li><li>ТЗ MVP, прототип</li><li>2–3 зала-партнёра</li></ul></div>
+      <div class="card"><h4>Этап 1 · MVP <span class="tag">Must</span></h4><p class="dim">3–4 месяца</p><ul><li>Трекер силовых, офлайн-режим</li><li>Стрики и ачивки</li><li>Друзья, лента, челленджи</li><li>Закрытая бета 200–500 пользователей</li></ul></div>
+      <div class="card"><h4>Этап 2 · Геймификация <span class="tag">Should</span></h4><p class="dim">2–3 месяца</p><ul><li>Лиги Bronze→Diamond</li><li>Сезоны с battle pass</li><li>Личные рекорды, группы</li><li>Геосообщества залов, анти-чит</li><li>Публичный запуск</li></ul></div>
+      <div class="card"><h4>Этап 3 · AI и B2B <span class="tag">Could</span></h4><p class="dim">3–4 месяца</p><ul><li>AI-анализ техники</li><li>Панель тренера</li><li>Интеграции здоровья</li><li>Белая маркировка для залов</li><li>B2B-пилоты</li></ul></div>
+    </div>
+    <h3>Осознанно не делаем (Won't have)</h3>
+    <p><span class="tag">Своя соцсеть «ради ленты»</span><span class="tag">Калорийные counters как ядро</span><span class="tag">Собственные видео-классы</span></p>
+    <p class="flow-note">Дисциплина: 2–3 базовые механики (стрики, рейтинги, соцсравнение), остальное — опционально.</p>
+  </section>
+
+  <!-- 5. СТЕЙКХОЛДЕРЫ -->
+  <section class="slide">
+    <div class="slide-num">5 / 10</div>
+    <h2><span class="step">5</span>Стейкхолдеры проекта</h2>
+    <h3>🧑‍🤝‍🧑 Пользователи</h3>
+    <p><span class="tag">Новички (20–35 лет)</span><span class="tag">Опытные заловники</span><span class="tag">Тренирующиеся в компании</span><span class="tag">Пользователи 55+</span><span class="tag">Персональные тренеры</span></p>
+    <h3>🏢 Внутренние стороны</h3>
+    <table>
+      <tr><th>Сторона</th><th>Зона ответственности</th><th>Ключевой риск</th></tr>
+      <tr><td>Основатель / руководство</td><td>Стратегия, партнёрства, финансы</td><td>Давление монетизировать рано</td></tr>
+      <tr><td>Продукт / PM</td><td>ТЗ, приоритеты, метрики</td><td>Размывание фокуса</td></tr>
+      <tr><td>Разработка (backend + мобайл)</td><td>API, офлайн, соцграф</td><td>Скорость в ущерб надёжности</td></tr>
+      <tr><td>Аналитик</td><td>Воронки, D1/D7/D14, A/B</td><td>Решения «на глазок»</td></tr>
+      <tr><td>Юристы / комплаенс</td><td>152-ФЗ/GDPR, health-claims</td><td>Блокировка в сторах</td></tr>
+    </table>
+    <h3>🌐 Внешние стороны</h3>
+    <p><span class="tag">Инвесторы</span><span class="tag">Залы и сети (B2B)</span><span class="tag">Сторы Apple / Google</span><span class="tag">Регуляторы</span><span class="tag">Экосистемы здоровья</span><span class="tag">Конкуренты</span><span class="tag">Партнёры по наградам</span></p>
+    <p class="flow-note">Правило: соцмеханики бесплатны для всех групп; плата — только за глубину и удобство.</p>
+  </section>
+
+  <!-- 6. USER STORY -->
+  <section class="slide">
+    <div class="slide-num">6 / 10</div>
+    <h2><span class="step">6</span>User Story</h2>
+    <p class="lead">«Как [роль], я хочу [действие], чтобы [польза]»</p>
+    <div class="grid g2">
+      <div class="card"><h4>🐦 Новичок в зале <span class="tag">MVP</span></h4><p>«Как <b>новичок</b>, я хочу получить достижение в <b>первый день</b>, чтобы почувствовать прогресс сразу и захотеть вернуться».</p></div>
+      <div class="card"><h4>💪 Опытный заловник <span class="tag">MVP</span></h4><p>«Как <b>опытный заловник</b>, я хочу быстро фиксировать подходы между сетами <b>за пару секунд</b>, чтобы логирование не мешало тренировке».</p></div>
+      <div class="card"><h4>🤝 Пользователь с напарником <span class="tag">MVP</span></h4><p>«Как <b>пользователь с напарником</b>, я хочу запускать челленджи 1-на-1 или в группе <b>до 6 человек</b>, чтобы мы поддерживали друг друга и не сдавались».</p></div>
+      <div class="card"><h4>🧘 Пользователь 55+ <span class="tag">MVP</span></h4><p>«Как <b>пользователь 55+</b>, я хочу крупный понятный интерфейс <b>без лишних функций</b>, чтобы пользоваться приложением без напряжения».</p></div>
+      <div class="card"><h4>🏋️ Персональный тренер <span class="tag">v3</span></h4><p>«Как <b>персональный тренер</b>, я хочу панель со <b>всеми клиентами в одном месте</b>, чтобы вести 20 человек без хаоса в мессенджерах».</p></div>
+      <div class="card"><h4>🏢 Представитель зала <span class="tag">v3</span></h4><p>«Как <b>представитель зала</b>, я хочу лиги и челленджи <b>внутри моего зала</b>, чтобы у клиентов был повод не бросать тренировки».</p></div>
+    </div>
+    <p class="flow-note">Правила для всех историй: соцмеханики бесплатны · плата только за глубину · каждая история измерима · минимум механик.</p>
+  </section>
+
+  <!-- 7. ПЛАН ПРОЕКТА -->
+  <section class="slide">
+    <div class="slide-num">7 / 10</div>
+    <h2><span class="step">7</span>План проекта: этапы, сроки, вехи</h2>
+    <p class="lead">Рабочие оценки для команды 5–7 человек</p>
+    <table>
+      <tr><th>Веха</th><th>Ориентир</th><th>Критерий прохождения</th></tr>
+      <tr><td><b>M0</b> · Discovery завершён</td><td>конец 2026 Q4</td><td>ТЗ подписано, прототип протестирован, залы-партнёры</td></tr>
+      <tr><td><b>M1</b> · Бета запущена</td><td>середина 2027 Q2</td><td>200+ бета-тестеров, D14 ≥ 25%</td></tr>
+      <tr><td><b>M2</b> · Публичный запуск</td><td>конец 2027 Q3</td><td>Лиги и сезоны, D14 ≥ 35%, completion ≥ 60%</td></tr>
+      <tr><td><b>M3</b> · Монетизация</td><td>конец 2027 Q3</td><td>Подписки Pro и Team, конверсия ≥ 3–4%</td></tr>
+      <tr><td><b>M4</b> · AI и B2B</td><td>конец 2027 Q4</td><td>AI-анализ техники в проде, ≥1 B2B-контракт</td></tr>
+    </table>
+    <h3>Как работаем</h3>
+    <div class="grid g3">
+      <div class="card"><h4>Спринты</h4><p>Бэклог → ТЗ с критериями приёмки → разработка → CI → QA → релиз → разбор метрик</p></div>
+      <div class="card"><h4>Шлюзы этапов</h4><p>Пока критерий вехи не выполнен — команда дорабатывает этап, а не стартует следующий</p></div>
+      <div class="card"><h4>Ритуалы</h4><p>Еженедельный разбор метрик и отзывов · 20% спринта на техдолг</p></div>
+    </div>
+    <h3>Команда (минимум)</h3>
+    <p>Продукт/PM (1) · Дизайнер (1) · Backend (1–2) · Мобайл (1–2) · Аналитик (0,5) · ML-инженер (с этапа 3)</p>
+  </section>
+
+  <!-- 8. BPMN -->
+  <section class="slide">
+    <div class="slide-num">8 / 10</div>
+    <h2><span class="step">8</span>BPMN: ведение проекта FitLink (высокий уровень)</h2>
+    <p class="lead">Схема управления всем проектом от инициации до устойчивой эксплуатации: крупные задачи этапов 0–3 и шлюзы-критерии между ними</p>
+    <h3>Главный поток · Пул: Проект-менеджер</h3>
+    <div class="stage-flow">
+      <span class="task">Инициация проекта</span><span class="arrow">→</span>
+      <span class="task">Бюджет, команда, план этапов 0–3</span><span class="arrow">→</span>
+      <span class="task">Продуктовое ТЗ MVP и вехи M0–M4</span><span class="arrow">→</span>
+      <span class="task gateway">M0: Discovery пройден?</span><span class="arrow">→</span>
+      <span class="task gateway">M1: бета достигла целей?</span><span class="arrow">→</span>
+      <span class="task gateway">M2: публичный запуск состоялся?</span><span class="arrow">→</span>
+      <span class="task gateway">M4: B2B-контракт подписан?</span><span class="arrow">→</span>
+      <span class="task">Проект в устойчивой эксплуатации ✓</span>
+    </div>
+    <p class="flow-note">Ответ «Нет» на шлюзе → корректировка текущего этапа и возврат в работу: M0 → корректировка приоритетов Discovery; M1 → корректировка бэклога по данным беты; M2 → пересборка механик после A/B; M4 → доработка B2B-оффера.</p>
+    <h3 style="margin-top:22px">Пулы ролей и их задачи по этапам</h3>
+    <div class="lane"><div class="lane-name">Аналитик</div><div class="lane-tasks"><span class="task">Этап 0: интервью 15–20, бенчмаркинг 6 конкурентов, CJM</span><span class="task">Этап 1: дашборд метрик D1/D7/D14, разбор беты</span><span class="task">Этап 2: A/B-платформа и эксперименты над механиками</span></div></div>
+    <div class="lane"><div class="lane-name">Backend</div><div class="lane-tasks"><span class="task">Этап 1: API, стрики, ачивки, офлайн-синхронизация, соцслой</span><span class="task">Этап 2: лиги, сезоны, battle pass, анти-чит, геосообщества</span><span class="task">Этап 3: панель тренера, биллинг Pro Team, интеграции здоровья, AI-сервисы</span></div></div>
+    <div class="lane"><div class="lane-name">Frontend</div><div class="lane-tasks"><span class="task">Этап 0: прототип сценария «тренировка–челлендж–лига»</span><span class="task">Этап 1: мобильный клиент — ввод подходов, офлайн, виджеты, лента друзей</span><span class="task">Этап 2: UI лиг, групп, залов, личных рекордов</span><span class="task">Этап 3: UI AI-анализа техники и веб-панель тренера</span></div></div>
+    <div class="lane"><div class="lane-name">DevOps</div><div class="lane-tasks"><span class="task">Этап 0: инфраструктура CI/CD, окружения</span><span class="task">Этап 1: тестовый стенд, мониторинг, алерты, релизы беты</span><span class="task">Этап 3: ML-инфраструктура, on-device, здоровье-интеграции</span></div></div>
+    <div class="lane"><div class="lane-name">Тестировщик</div><div class="lane-tasks"><span class="task">Этап 1: тест-планы, приёмка, закрытая бета 200–500</span><span class="task">Этап 2: регресс лиг, челленджей, анти-чита</span><span class="task">Этап 3: приёмка AI-фич и B2B-пилотов</span></div></div>
+    <h3 style="margin-top:22px">Критерии шлюзов</h3>
+    <table>
+      <tr><th>Шлюз</th><th>Условие «Да»</th><th>Действие при «Нет»</th></tr>
+      <tr><td><b>M0: Discovery пройден</b></td><td>Подписанное ТЗ, протестированный прототип, 2–3 зала-партнёра</td><td>Доработка исследований и ТЗ, возврат к интервью</td></tr>
+      <tr><td><b>M1: бета достигла целей</b></td><td>D14 ≥ 25%, ≥40% пользователей с ≥1 другом</td><td>Итерации по отзывам, пересборка бэклога</td></tr>
+      <tr><td><b>M2: запуск состоялся</b></td><td>D14 ≥ 35%, completion челленджей ≥ 60%, ≥40% регистраций по приглашениям</td><td>Пересборка гейм-механик по данным A/B</td></tr>
+      <tr><td><b>M4: B2B-контракт подписан</b></td><td>≥1 платный контракт с залом/сетью, Pro-конверсия ≥ 4%</td><td>Доработка B2B-оффера и пилотов</td></tr>
+    </table>
+  </section>
+
+  <!-- 9. БАЗА ДАННЫХ -->
+  <section class="slide">
+    <div class="slide-num">9 / 10</div>
+    <h2><span class="step">9</span>База данных: сущности и связи</h2>
+    <p class="lead">ER-модель из <code>docs/er-model (1).drawio</code> · PostgreSQL: 11 основных таблиц + 7 связующих = 18 таблиц</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -120 1168 990" style="width:100%;height:auto;background:#11182a;border:1px solid #263352;border-radius:12px" font-family="Segoe UI, Inter, system-ui, sans-serif">
+<polyline points="540.0,220.0 500.0,220.0 500.0,140.0 430.0,140.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="230.0,100.0 260.0,100.0 260.0,140.0 310.0,140.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="560.0,350.0 560.0,380.0 470.0,380.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="570.5,290.0 588.0,240.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="204.1,290.0 201.4,350.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="360.0,380.0 260.0,380.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="171.5,120.0 165.3,155.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="175.9,215.0 194.4,250.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="182.7,120.0 198.1,160.0 240.0,160.0 240.0,200.0 390.0,200.0 390.0,220.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="411.2,360.0 395.8,280.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="540.0,223.5 440.0,230.0 440.0,185.0 220.0,185.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="320.0,430.0 80.0,430.0 80.0,113.3" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="260.0,270.0 320.0,270.0 320.0,440.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="320.0,560.0 320.0,500.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="480.0,550.0 480.0,500.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="415.0,400.0 415.0,430.0 480.0,430.0 480.0,440.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="433.3,400.0 442.5,410.0 560.0,410.0 560.0,430.0 600.0,430.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="675.0,506.0 675.0,470.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="676.2,546.0 678.2,578.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="680.0,680.0 680.0,638.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="170.0,80.0 160.0,40.0 430.0,40.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="665.0,40.0 550.0,40.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="650.0,215.6 720.0,210.0 720.0,172.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="720.0,60.0 720.0,112.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="520.0,90.0 520.0,190.0 720.0,190.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="480.0,260.0 480.0,300.0 290.0,300.0 290.0,280.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="347.5,540.0 580.0,540.0 580.0,370.0 720.0,370.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="595.0,200.0 595.0,120.0 490.0,120.0 490.0,70.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="825.0,330.0 825.0,360.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="825.0,450.0 825.0,420.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="650.0,220.0 760.0,220.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="823.9,290.0 821.7,250.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="775.0,310.0 750.0,310.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<polyline points="230.0,99.2 560.0,94.3 560.0,170.0 690.0,170.0 690.0,280.0" fill="none" stroke="#8fa3c0" stroke-width="1.4"/>
+<text x="449.5" y="140.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="304.0" y="140.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+<text x="580.0" y="368.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="599.1" y="287.5" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="198.5" y="349.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="274.0" y="380.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="181.6" y="154.2" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="207.5" y="229.2" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+<text x="404.0" y="211.3" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="409.5" y="299.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="248.3" y="185.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="292.0" y="472.2" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="333.0" y="520.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="478.0" y="517.5" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="464.0" y="443.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="590.4" y="430.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="689.0" y="487.8" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="688.1" y="576.4" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="690.0" y="657.1" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="414.4" y="40.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="565.8" y="40.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+<text x="734.0" y="196.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="733.0" y="111.4" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="504.0" y="96.8" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="839.0" y="359.5" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="840.0" y="436.5" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+<text x="754.5" y="220.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<text x="835.1" y="277.4" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="761.2" y="310.0" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+<text x="705.0" y="250.7" fill="#ffb454" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text>
+<rect x="120.0" y="80.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="175.0" y="100.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Тренирующийся</text>
+<rect x="540.0" y="200.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="595.0" y="220.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Тренер</text>
+<rect x="360.0" y="360.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="415.0" y="380.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Зал</text>
+<rect x="425.0" y="550.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="480.0" y="570.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Администратор</text>
+<rect x="150.0" y="250.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="205.0" y="270.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Сообщество</text>
+<rect x="665.0" y="20.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="720.0" y="40.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Челлендж</text>
+<rect x="265.0" y="560.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="320.0" y="580.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Лига</text>
+<polygon points="370.0,110.0 430.0,140.0 370.0,170.0 310.0,140.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="370.0" y="140.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Тренирует</text>
+<polygon points="560.0,290.0 620.0,320.0 560.0,350.0 500.0,320.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="560.0" y="320.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Работает</text>
+<polygon points="200.0,350.0 260.0,380.0 200.0,410.0 140.0,380.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="200.0" y="380.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Находится</text>
+<polygon points="160.0,155.0 220.0,185.0 160.0,215.0 100.0,185.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="160.0" y="185.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Состоит</text>
+<polygon points="390.0,220.0 450.0,250.0 390.0,280.0 330.0,250.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="390.0" y="250.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Ходит</text>
+<polygon points="320.0,440.0 380.0,470.0 320.0,500.0 260.0,470.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="320.0" y="470.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Принадлежит</text>
+<rect x="620.0" y="506.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="675.0" y="526.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Бренд</text>
+<polygon points="480.0,440.0 540.0,470.0 480.0,500.0 420.0,470.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="480.0" y="470.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Управляет</text>
+<polygon points="675.0,390.0 750.0,430.0 675.0,470.0 600.0,430.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="675.0" y="430.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Включен в состав</text>
+<polygon points="680.0,578.0 740.0,608.0 680.0,638.0 620.0,608.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="680.0" y="608.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Руководит</text>
+<polygon points="720.0,112.0 780.0,142.0 720.0,172.0 660.0,142.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="720.0" y="142.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Проводит</text>
+<polygon points="490.0,10.0 550.0,40.0 490.0,70.0 430.0,40.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="490.0" y="40.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Участвует</text>
+<rect x="775.0" y="290.0" width="100.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="825.0" y="310.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Программа тренировок</text>
+<rect x="775.0" y="450.0" width="100.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="825.0" y="470.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Упражнение</text>
+<polygon points="825.0,360.0 885.0,390.0 825.0,420.0 765.0,390.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="825.0" y="390.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Входит</text>
+<polygon points="820.0,190.0 880.0,220.0 820.0,250.0 760.0,220.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="820.0" y="220.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Создает</text>
+<polygon points="690.0,280.0 750.0,310.0 690.0,340.0 630.0,310.0" fill="rgba(255,180,84,0.10)" stroke="#ffb454" stroke-width="1.5"/>
+<text x="690.0" y="310.0" fill="#ffd9a0" font-size="12" text-anchor="middle" dominant-baseline="central">Использует</text>
+<rect x="625.0" y="680.0" width="110.0" height="40.0" rx="5" fill="#1d2740" stroke="#4f8cff" stroke-width="1.6"/>
+<text x="680.0" y="700.0" fill="#e8ecf4" font-size="13" text-anchor="middle" dominant-baseline="central">Владелец</text>
+<ellipse cx="100.0" cy="50.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="100.0" y="50.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="205.0" cy="50.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="205.0" y="50.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Имя</text>
+<ellipse cx="60.0" cy="100.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="60.0" y="100.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Фамилия</text>
+<ellipse cx="70.0" cy="150.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="70.0" y="150.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Email</text>
+<ellipse cx="140.0" cy="0.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="140.0" y="0.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Телефон</text>
+<ellipse cx="30.0" cy="10.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="30.0" y="10.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата рождения</text>
+<ellipse cx="200.0" cy="-50.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="200.0" y="-50.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Пол</text>
+<ellipse cx="350.0" cy="20.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="350.0" y="20.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Рост</text>
+<ellipse cx="310.0" cy="65.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="310.0" y="65.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Вес</text>
+<ellipse cx="250.0" cy="0.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="250.0" y="0.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Цель</text>
+<ellipse cx="115.0" cy="250.0" rx="25.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="115.0" y="250.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="105.0" cy="285.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="105.0" y="285.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название</text>
+<ellipse cx="120.0" cy="325.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="120.0" y="325.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Описание</text>
+<ellipse cx="195.0" cy="320.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="195.0" y="320.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Логотип</text>
+<ellipse cx="227.5" cy="230.0" rx="42.5" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="227.5" y="230.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Тип доступа</text>
+<ellipse cx="70.0" cy="215.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="70.0" y="215.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата создания</text>
+<ellipse cx="227.5" cy="585.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="227.5" y="585.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="230.0" cy="630.0" rx="35.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="230.0" y="630.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название</text>
+<ellipse cx="305.0" cy="630.0" rx="35.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="305.0" y="630.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Описание</text>
+<ellipse cx="262.5" cy="670.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="262.5" y="670.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата начала</text>
+<ellipse cx="245.0" cy="530.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="245.0" y="530.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата окончания</text>
+<ellipse cx="362.5" cy="670.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="362.5" y="670.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Статус</text>
+<ellipse cx="448.75" cy="615.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="448.75" y="615.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="505.0" cy="615.0" rx="25.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="505.0" y="615.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Логин</text>
+<ellipse cx="470.0" cy="655.0" rx="30.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="470.0" y="655.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Email</text>
+<ellipse cx="540.0" cy="655.0" rx="30.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="540.0" y="655.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Роль</text>
+<ellipse cx="500.0" cy="700.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="500.0" y="700.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата назначения</text>
+<ellipse cx="603.75" cy="745.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="603.75" y="745.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="661.25" cy="755.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="661.25" y="755.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Имя</text>
+<ellipse cx="615.0" cy="785.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="615.0" y="785.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Фамилия</text>
+<ellipse cx="690.0" cy="795.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="690.0" y="795.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Email</text>
+<ellipse cx="740.0" cy="755.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="740.0" y="755.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Телефон</text>
+<ellipse cx="630.0" cy="825.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="630.0" y="825.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">ИНН</text>
+<ellipse cx="591.25" cy="521.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="591.25" y="521.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="615.0" cy="480.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="615.0" y="480.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название бренда</text>
+<ellipse cx="591.25" cy="561.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="591.25" y="561.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Описание</text>
+<ellipse cx="773.0" cy="530.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="773.0" y="530.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Логотип</text>
+<ellipse cx="747.5" cy="570.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="747.5" y="570.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Ссылка на сайт</text>
+<ellipse cx="942.5" cy="450.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="942.5" y="450.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название</text>
+<ellipse cx="932.5" cy="500.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="932.5" y="500.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Описание техники</text>
+<ellipse cx="890.0" cy="550.0" rx="50.0" ry="25.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="890.0" y="550.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Целевая группа мышц</text>
+<ellipse cx="1035.0" cy="477.0" rx="50.0" ry="25.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="1035.0" y="477.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Необходимый инвентарь</text>
+<ellipse cx="1020.0" cy="531.0" rx="50.0" ry="25.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="1020.0" y="531.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Уровень сложности</text>
+<ellipse cx="980.0" cy="585.0" rx="50.0" ry="25.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="980.0" y="585.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Ссылка на видео</text>
+<ellipse cx="927.5" cy="270.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="927.5" y="270.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название</text>
+<ellipse cx="927.5" cy="315.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="927.5" y="315.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Описание</text>
+<ellipse cx="1020.0" cy="265.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="1020.0" y="265.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Цель программы</text>
+<ellipse cx="1032.5" cy="315.0" rx="55.0" ry="25.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="1032.5" y="315.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Длительность (в неделях)</text>
+<ellipse cx="962.5" cy="225.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="962.5" y="225.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Уровень подготовки</text>
+<ellipse cx="962.5" cy="360.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="962.5" y="360.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Тип доступа</text>
+<ellipse cx="1063.75" cy="580.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="1063.75" y="580.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="1032.5" cy="365.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="1032.5" y="365.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="545.25" cy="170.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="545.25" y="170.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="595.0" cy="170.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="595.0" y="170.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Имя</text>
+<ellipse cx="662.5" cy="180.0" rx="42.5" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="662.5" y="180.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Фамилия</text>
+<ellipse cx="492.5" cy="200.0" rx="42.5" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="492.5" y="200.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Email</text>
+<ellipse cx="492.5" cy="245.0" rx="42.5" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="492.5" y="245.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Телефон</text>
+<ellipse cx="585.0" cy="265.0" rx="50.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="585.0" y="265.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Специализация</text>
+<ellipse cx="573.75" cy="132.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="573.75" y="132.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Опыт работы</text>
+<ellipse cx="500.0" cy="280.0" rx="35.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="500.0" y="280.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Биография</text>
+<ellipse cx="671.25" cy="-15.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="671.25" y="-15.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="740.0" cy="-10.0" rx="35.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="740.0" y="-10.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название</text>
+<ellipse cx="830.5" cy="-20.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="830.5" y="-20.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Описание условий</text>
+<ellipse cx="832.5" cy="30.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="832.5" y="30.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата начала</text>
+<ellipse cx="832.5" cy="80.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="832.5" y="80.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Дата окончания</text>
+<ellipse cx="745.5" cy="-60.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="745.5" y="-60.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Тип цели</text>
+<ellipse cx="837.5" cy="-70.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="837.5" y="-70.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Целевое значение</text>
+<ellipse cx="922.5" cy="0.0" rx="42.5" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="922.5" y="0.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Награда</text>
+<ellipse cx="350.0" cy="335.0" rx="21.25" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="350.0" y="335.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">id</text>
+<ellipse cx="415.0" cy="335.0" rx="35.0" ry="20.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="415.0" y="335.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Название</text>
+<ellipse cx="480.0" cy="340.0" rx="25.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="480.0" y="340.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Адрес</text>
+<ellipse cx="505.0" cy="375.0" rx="25.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="505.0" y="375.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Город</text>
+<ellipse cx="375.0" cy="420.0" rx="30.0" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="375.0" y="420.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Телефон</text>
+<ellipse cx="407.5" cy="450.0" rx="42.5" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="407.5" y="450.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Координаты</text>
+<ellipse cx="524.0" cy="415.0" rx="42.5" ry="15.0" fill="rgba(56,217,169,0.07)" stroke="#38d9a9" stroke-width="1.2"/>
+<text x="524.0" y="415.0" fill="#a9f0d8" font-size="11" text-anchor="middle" dominant-baseline="central">Часы работы</text>
+</svg>
+    <p style="margin-top:12px"><span class="tag">trainee</span><span class="tag">trainer</span><span class="tag">challenge</span><span class="tag">community</span><span class="tag">gym</span><span class="tag">league</span><span class="tag">workout_program</span><span class="tag">exercise</span><span class="tag">brand</span><span class="tag">owner</span><span class="tag">administrator</span><span class="tag">challenge_participation</span><span class="tag">trainee_trainer</span><span class="tag">community_member</span><span class="tag">trainer_community</span><span class="tag">trainer_challenge</span><span class="tag">trainer_program</span><span class="tag">program_exercise</span></p>
+    <p class="flow-note">Правила отображения: сущность → таблица · связь 1:N → внешний ключ на стороне «N» · связь M:N → связующая таблица с составным PK · необязательные связи → FK с NULL.</p>
+  </section>
+
+  <!-- 10. ЗАКЛЮЧЕНИЕ -->
+  <section class="slide">
+    <div class="slide-num">10 / 10</div>
+    <h2><span class="step">10</span>Заключение</h2>
+    <h3>Итоги</h3>
+    <ul>
+      <li>FitLink — фитнес-приложение, где <b>социальные механики — ядро продукта</b>, а не надстройка</li>
+      <li>Чёткий план: 4 этапа, 5 вех (M0–M4), измеримые критерии выхода из каждого этапа</li>
+      <li>Продуманная модель монетизации: freemium + Pro + Team + B2B; соцмеханики бесплатно навсегда</li>
+      <li>Техническая база готова: реляционная модель БД (18 таблиц), BPMN-процессы проекта и спринтов</li>
+    </ul>
+    <h3>Ключевые метрики успеха</h3>
+    <p><span class="tag">D14 ≥ 35%</span><span class="tag">≥50% пользователей с другом</span><span class="tag">Completion челленджей ≥ 60%</span><span class="tag">Pro-конверсия 4–6%</span><span class="tag">≥40% регистраций по приглашениям</span></p>
+    <h3>Планы по развитию</h3>
+    <ul>
+      <li><b>Ближайшие 30 дней:</b> 15 интервью → бенчмаркинг → прототипы → партнёрства с 2–3 залами</li>
+      <li><b>Этап 2:</b> лиги, сезоны, Battle Pass, публичный запуск</li>
+      <li><b>Этап 3:</b> AI-анализ техники, панель тренера, B2B-контракты с сетями залов</li>
+    </ul>
+    <h3>Главные риски и меры</h3>
+    <p>Накрутка в лигах → анти-чит и модерация · выгорание от геймификации → дисциплина «2–3 механики» + A/B · приватность данных здоровья → минимизация и on-device AI</p>
+    <p class="flow-note" style="margin-top:24px">Спасибо за внимание! FitLink — Чирков Михаил.</p>
+  </section>
+
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === current));
+    slides[current].scrollTop = 0;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+
+  go(0);
+</script>
+</body>
+</html>
