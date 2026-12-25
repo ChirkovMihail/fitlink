@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLink — презентация проекта</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --bg-card: #171e30;
+    --bg-card2: #1d2740;
+    --accent: #4f8cff;
+    --accent2: #38d9a9;
+    --accent3: #ffb454;
+    --text: #e8ecf4;
+    --text-dim: #9aa7bd;
+    --danger: #ff6b6b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+  }
+  #deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    padding: 48px 64px 80px;
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; }
+  .slide-num {
+    position: absolute; top: 20px; right: 28px;
+    color: var(--text-dim); font-size: 14px; letter-spacing: 2px;
+  }
+  h1 { font-size: 42px; line-height: 1.2; margin-bottom: 16px; }
+  h2 {
+    font-size: 30px; margin-bottom: 24px; color: var(--accent);
+    display: flex; align-items: center; gap: 14px;
+  }
+  h2 .step {
+    background: var(--accent); color: #fff; border-radius: 10px;
+    min-width: 44px; height: 44px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  h3 { font-size: 20px; margin: 18px 0 10px; color: var(--accent2); }
+  p, li { font-size: 17px; line-height: 1.55; color: var(--text); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .dim { color: var(--text-dim); }
+  .lead { font-size: 20px; color: var(--text-dim); margin-bottom: 24px; max-width: 900px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: var(--bg-card); border: 1px solid #263352;
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card h4 { font-size: 17px; margin-bottom: 8px; color: var(--accent); }
+  .card p, .card li { font-size: 14.5px; }
+  .card ul { padding-left: 18px; }
+  .tag {
+    display: inline-block; background: var(--bg-card2); color: var(--accent2);
+    border: 1px solid #2c3c60; border-radius: 20px;
+    padding: 3px 12px; font-size: 13px; margin: 2px 4px 2px 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #263352; }
+  th { color: var(--accent); font-weight: 600; }
+  td { color: var(--text); }
+  .nav {
+    position: fixed; bottom: 18px; left: 0; right: 0;
+    display: flex; justify-content: center; align-items: center; gap: 18px;
+    z-index: 10;
+  }
+  .nav button {
+    background: var(--bg-card2); color: var(--text); border: 1px solid #2c3c60;
+    border-radius: 10px; padding: 8px 20px; font-size: 15px; cursor: pointer;
+  }
+  .nav button:hover { border-color: var(--accent); }
+  .nav .counter { color: var(--text-dim); font-size: 14px; min-width: 70px; text-align: center; }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2c3c60; cursor: pointer; }
+  .dot.on { background: var(--accent); }
+  /* Титульный слайд */
+  .title-slide { justify-content: center; align-items: flex-start; }
+  .title-slide .logo {
+    font-size: 76px; font-weight: 800; letter-spacing: -2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 10px;
+  }
+  .title-slide .subtitle { font-size: 26px; color: var(--text); margin-bottom: 8px; }
+  .title-slide .author { font-size: 19px; color: var(--text-dim); margin-top: 36px; }
+  .title-slide .uvp {
+    margin-top: 28px; font-size: 20px; color: var(--accent3); font-style: italic;
+  }
+  /* BPMN */
+  .lane { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+  .lane .lane-name {
+    min-width: 130px; background: var(--bg-card2); border-radius: 10px;
+    padding: 10px; font-size: 13.5px; color: var(--accent2);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .lane .lane-tasks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .task {
+    background: var(--bg-card); border: 1px solid #2c3c60; border-radius: 8px;
+    padding: 7px 12px; font-size: 13px;
+  }
+  .gateway {
+    background: transparent; border: 1.5px dashed var(--accent3); color: var(--accent3);
+  }
+  .flow-note { font-size: 14px; color: var(--text-dim); margin-top: 12px; }
+  .arrow { color: var(--text-dim); font-size: 18px; align-self: center; }
+  /* ER */
+  .er-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .er-box {
+    background: var(--bg-card); border: 1px solid #2c3c60; border-radius: 10px;
+    padding: 10px 14px; font-size: 13.5px;
+  }
+  .er-box b { color: var(--accent); display: block; margin-bottom: 4px; font-size: 14.5px; }
+  .er-box.link { border-color: var(--accent2); }
+  .er-box.link b { color: var(--accent2); }
+  .kbd-hint { position: fixed; top: 20px; left: 28px; color: var(--text-dim); font-size: 13px; z-index: 10; }
+</style>
+</head>
+<body>
+<div class="kbd-hint">← → навигация с клавиатуры</div>
+<div id="deck">
+
+  <!-- 1. ТИТУЛ -->
+  <section class="slide title-slide active">
+    <div class="slide-num">1 / 10</div>
+    <div class="logo">FitLink</div>
+    <div class="subtitle">Фитнес-приложение с социальными механиками</div>
+    <p class="dim">Тренируйся в зале — соревнуясь со своей залом-командой</p>
+    <p class="uvp">«Тренируйся в зале — соревнуясь со своей залом-командой»</p>
+    <p class="author">Автор: Чирков Михаил</p>
+  </section>
+
+  <!-- 2. ПРОБЛЕМА -->
+  <section class="slide">
+    <div class="slide-num">2 / 10</div>
+    <h2><span class="step">2</span>Проблема: боли пользователей</h2>
+    <p class="lead">Почему люди бросают тренировки через 2–6 недель и как FitLink это решает</p>
+    <div class="grid g2">
+      <div class="card"><h4>😔 Бросают через 2–6 недель</h4><p>Пропуск → чувство вины → удаление приложения. Решение: стрики с «заморозкой», ачивки в день 1.</p></div>
+      <div class="card"><h4>🎧 Скучно и одиноко</h4><p>Нет соперников рядом, зал — «толпа незнакомцев». Решение: локальные лиги зала, командные челленджи.</p></div>
+      <div class="card"><h4>📉 Демотивируют лидерборды</h4><p>Новичок всегда внизу → фрустрация и уход. Решение: сегментированные лиги + личные рекорды.</p></div>
+      <div class="card"><h4>💥 Жёсткий сброс стрика</h4><p>Один пропуск обнуляет месяцы усилий. Решение: «восстановление стрика» за активность.</p></div>
+      <div class="card"><h4>🏋️ Логирование мучительно</h4><p>Ввод между подходами, плохая связь в зале. Решение: быстрый ввод (≤5 сек), офлайн-режим.</p></div>
+      <div class="card"><h4>🤝 Общение с тренером вне продукта</h4><p>Коммуникация уходит в мессенджеры. Решение: встроенный чат «тренер-клиент» (v3).</p></div>
+    </div>
+    <p class="flow-note">Исследования: ачивка в первый день → +64% к удержанию; социальные стрики на 34% длиннее одиночных (Trophy, Runify/Duolingo).</p>
+  </section>
+
+  <!-- 3. ЦЕЛЬ -->
+  <section class="slide">
+    <div class="slide-num">3 / 10</div>
+    <h2><span class="step">3</span>Цель проекта</h2>
+    <p class="lead">Главная цель — превратить одиночный спорт в совместную игру</p>
+    <div class="card" style="margin-bottom:16px">
+      <h4>🎯 Миссия FitLink</h4>
+      <p style="font-size:19px">FitLink превращает одиночный спорт в совместную игру: друзья, локальные лиги, командные челленджи и сезоны удерживают пользователя тогда, когда исчезает ранняя мотивация. Соцмеханики и геймификация — не «дополнение», а <b>ядро продукта</b>.</p>
+    </div>
+    <h3>North Star Metric</h3>
+    <p>Количество пользователей, завершивших <b>≥3 тренировки в неделю в течение 4+ недель подряд</b>.</p>
+    <h3>Позиционирование против конкурентов</h3>
+    <table>
+      <tr><th>Конкурент</th><th>Их фокус</th><th>Их слабость</th><th>Наш ход</th></tr>
+      <tr><td>Hevy / Strong / JEFIT</td><td>Логирование силовых</td><td>Слабые соцмеханики</td><td>Логер + полноценный соцслой</td></tr>
+      <tr><td>Strava</td><td>Глобальные лиги</td><td>Заточен под кардио/бег</td><td>Силовые метрики и локальность</td></tr>
+      <tr><td>Peloton / Nike Training</td><td>Контент и классы</td><td>Не для свободных залов</td><td>Для «классических» залов</td></tr>
+      <tr><td>Fitbod / Freeletics</td><td>AI-планы</td><td>Нет сообщества</td><td>AI + сообщество в одном</td></tr>
+    </table>
+    <p class="flow-note">Рынок фитнес-приложений ~$22 млрд (2026), рост 14–26% в год. Групповые механики повышают удержание на ~20%.</p>
+  </section>
+
+  <!-- 4. ЗАДАЧИ -->
+  <section class="slide">
+    <div class="slide-num">4 / 10</div>
+    <h2><span class="step">4</span>Задачи: этапы реализации</h2>
+    <p class="lead">Четыре этапа по приоритетизации MoSCoW</p>
+    <div class="grid g4">
+      <div class="card"><h4>Этап 0 · Discovery</h4><p class="dim">4–6 недель</p><ul><li>15–20 проблемных интервью</li><li>Бенчмаркинг 6 конкурентов</li><li>CJM и «aha-момент»</li><li>ТЗ MVP, прототип</li><li>2–3 зала-партнёра</li></ul></div>
+      <div class="card"><h4>Этап 1 · MVP <span class="tag">Must</span></h4><p class="dim">3–4 месяца</p><ul><li>Трекер силовых, офлайн-режим</li><li>Стрики и ачивки</li><li>Друзья, лента, челленджи</li><li>Закрытая бета 200–500 пользователей</li></ul></div>
+      <div class="card"><h4>Этап 2 · Геймификация <span class="tag">Should</span></h4><p class="dim">2–3 месяца</p><ul><li>Лиги Bronze→Diamond</li><li>Сезоны с battle pass</li><li>Личные рекорды, группы</li><li>Геосообщества залов, анти-чит</li><li>Публичный запуск</li></ul></div>
+      <div class="card"><h4>Этап 3 · AI и B2B <span class="tag">Could</span></h4><p class="dim">3–4 месяца</p><ul><li>AI-анализ техники</li><li>Панель тренера</li><li>Интеграции здоровья</li><li>Белая маркировка для залов</li><li>B2B-пилоты</li></ul></div>
+    </div>
+    <h3>Осознанно не делаем (Won't have)</h3>
+    <p><span class="tag">Своя соцсеть «ради ленты»</span><span class="tag">Калорийные counters как ядро</span><span class="tag">Собственные видео-классы</span></p>
+    <p class="flow-note">Дисциплина: 2–3 базовые механики (стрики, рейтинги, соцсравнение), остальное — опционально.</p>
+  </section>
+
+  <!-- 5. СТЕЙКХОЛДЕРЫ -->
+  <section class="slide">
+    <div class="slide-num">5 / 10</div>
+    <h2><span class="step">5</span>Стейкхолдеры проекта</h2>
+    <h3>🧑‍🤝‍🧑 Пользователи</h3>
+    <p><span class="tag">Новички (20–35 лет)</span><span class="tag">Опытные заловники</span><span class="tag">Тренирующиеся в компании</span><span class="tag">Пользователи 55+</span><span class="tag">Персональные тренеры</span></p>
+    <h3>🏢 Внутренние стороны</h3>
+    <table>
+      <tr><th>Сторона</th><th>Зона ответственности</th><th>Ключевой риск</th></tr>
+      <tr><td>Основатель / руководство</td><td>Стратегия, партнёрства, финансы</td><td>Давление монетизировать рано</td></tr>
+      <tr><td>Продукт / PM</td><td>ТЗ, приоритеты, метрики</td><td>Размывание фокуса</td></tr>
+      <tr><td>Разработка (backend + мобайл)</td><td>API, офлайн, соцграф</td><td>Скорость в ущерб надёжности</td></tr>
+      <tr><td>Аналитик</td><td>Воронки, D1/D7/D14, A/B</td><td>Решения «на глазок»</td></tr>
+      <tr><td>Юристы / комплаенс</td><td>152-ФЗ/GDPR, health-claims</td><td>Блокировка в сторах</td></tr>
+    </table>
+    <h3>🌐 Внешние стороны</h3>
+    <p><span class="tag">Инвесторы</span><span class="tag">Залы и сети (B2B)</span><span class="tag">Сторы Apple / Google</span><span class="tag">Регуляторы</span><span class="tag">Экосистемы здоровья</span><span class="tag">Конкуренты</span><span class="tag">Партнёры по наградам</span></p>
+    <p class="flow-note">Правило: соцмеханики бесплатны для всех групп; плата — только за глубину и удобство.</p>
+  </section>
+
+  <!-- 6. USER STORY -->
+  <section class="slide">
+    <div class="slide-num">6 / 10</div>
+    <h2><span class="step">6</span>User Story</h2>
+    <p class="lead">«Как [роль], я хочу [действие], чтобы [польза]»</p>
+    <div class="grid g2">
+      <div class="card"><h4>🐦 Новичок в зале <span class="tag">MVP</span></h4><p>«Как <b>новичок</b>, я хочу получить достижение в <b>первый день</b>, чтобы почувствовать прогресс сразу и захотеть вернуться».</p></div>
+      <div class="card"><h4>💪 Опытный заловник <span class="tag">MVP</span></h4><p>«Как <b>опытный заловник</b>, я хочу быстро фиксировать подходы между сетами <b>за пару секунд</b>, чтобы логирование не мешало тренировке».</p></div>
+      <div class="card"><h4>🤝 Пользователь с напарником <span class="tag">MVP</span></h4><p>«Как <b>пользователь с напарником</b>, я хочу запускать челленджи 1-на-1 или в группе <b>до 6 человек</b>, чтобы мы поддерживали друг друга и не сдавались».</p></div>
+      <div class="card"><h4>🧘 Пользователь 55+ <span class="tag">MVP</span></h4><p>«Как <b>пользователь 55+</b>, я хочу крупный понятный интерфейс <b>без лишних функций</b>, чтобы пользоваться приложением без напряжения».</p></div>
+      <div class="card"><h4>🏋️ Персональный тренер <span class="tag">v3</span></h4><p>«Как <b>персональный тренер</b>, я хочу панель со <b>всеми клиентами в одном месте</b>, чтобы вести 20 человек без хаоса в мессенджерах».</p></div>
+      <div class="card"><h4>🏢 Представитель зала <span class="tag">v3</span></h4><p>«Как <b>представитель зала</b>, я хочу лиги и челленджи <b>внутри моего зала</b>, чтобы у клиентов был повод не бросать тренировки».</p></div>
+    </div>
+    <p class="flow-note">Правила для всех историй: соцмеханики бесплатны · плата только за глубину · каждая история измерима · минимум механик.</p>
+  </section>
+
+  <!-- 7. ПЛАН ПРОЕКТА -->
+  <section class="slide">
+    <div class="slide-num">7 / 10</div>
+    <h2><span class="step">7</span>План проекта: этапы, сроки, вехи</h2>
+    <p class="lead">Рабочие оценки для команды 5–7 человек</p>
+    <table>
+      <tr><th>Веха</th><th>Ориентир</th><th>Критерий прохождения</th></tr>
+      <tr><td><b>M0</b> · Discovery завершён</td><td>конец 2026 Q4</td><td>ТЗ подписано, прототип протестирован, залы-партнёры</td></tr>
+      <tr><td><b>M1</b> · Бета запущена</td><td>середина 2027 Q2</td><td>200+ бета-тестеров, D14 ≥ 25%</td></tr>
+      <tr><td><b>M2</b> · Публичный запуск</td><td>конец 2027 Q3</td><td>Лиги и сезоны, D14 ≥ 35%, completion ≥ 60%</td></tr>
+      <tr><td><b>M3</b> · Монетизация</td><td>конец 2027 Q3</td><td>Подписки Pro и Team, конверсия ≥ 3–4%</td></tr>
+      <tr><td><b>M4</b> · AI и B2B</td><td>конец 2027 Q4</td><td>AI-анализ техники в проде, ≥1 B2B-контракт</td></tr>
+    </table>
+    <h3>Как работаем</h3>
+    <div class="grid g3">
+      <div class="card"><h4>Спринты</h4><p>Бэклог → ТЗ с критериями приёмки → разработка → CI → QA → релиз → разбор метрик</p></div>
+      <div class="card"><h4>Шлюзы этапов</h4><p>Пока критерий вехи не выполнен — команда дорабатывает этап, а не стартует следующий</p></div>
+      <div class="card"><h4>Ритуалы</h4><p>Еженедельный разбор метрик и отзывов · 20% спринта на техдолг</p></div>
+    </div>
+    <h3>Команда (минимум)</h3>
+    <p>Продукт/PM (1) · Дизайнер (1) · Backend (1–2) · Мобайл (1–2) · Аналитик (0,5) · ML-инженер (с этапа 3)</p>
+  </section>
+
+  <!-- 8. BPMN -->
+  <section class="slide">
+    <div class="slide-num">8 / 10</div>
+    <h2><span class="step">8</span>BPMN-схема: процесс разработки</h2>
+    <p class="lead">Цикл «задача из бэклога → релиз → разбор метрик», дорожки по ролям</p>
+    <div class="lane"><div class="lane-name">Проект-<br>менеджер</div><div class="lane-tasks"><span class="task">Старт спринта</span><span class="arrow">→</span><span class="task">Приоритизация бэклога (D1/D7/D14)</span><span class="arrow">→</span><span class="task">Планирование спринта</span><span class="arrow">→</span><span class="task gateway">Требования утверждены?</span><span class="arrow">→</span><span class="task">Разбор метрик</span><span class="arrow">→</span><span class="task">Задача закрыта ✓</span></div></div>
+    <div class="lane"><div class="lane-name">Аналитик</div><div class="lane-tasks"><span class="task">Уточнение требований</span><span class="arrow">→</span><span class="task">ТЗ и user stories с критериями</span></div></div>
+    <div class="lane"><div class="lane-name">Backend</div><div class="lane-tasks"><span class="task">API и бизнес-логика</span><span class="arrow">→</span><span class="task">Код-ревью, юнит-тесты</span><span class="arrow">→</span><span class="task">Исправление дефектов</span></div></div>
+    <div class="lane"><div class="lane-name">Frontend</div><div class="lane-tasks"><span class="task">UI: мобайл, веб-панель</span><span class="arrow">→</span><span class="task">Код-ревью</span><span class="arrow">→</span><span class="task">Исправление дефектов</span></div></div>
+    <div class="lane"><div class="lane-name">DevOps</div><div class="lane-tasks"><span class="task">CI: сборка, тестовый стенд</span><span class="arrow">→</span><span class="task">CD: прод</span><span class="arrow">→</span><span class="task gateway">Прод стабилен?</span><span class="arrow">→</span><span class="task">Откат релиза</span><span class="arrow">→</span><span class="task">Мониторинг</span></div></div>
+    <div class="lane"><div class="lane-name">Тестировщик</div><div class="lane-tasks"><span class="task">Тестирование по критериям</span><span class="arrow">→</span><span class="task gateway">Дефекты?</span><span class="arrow">→</span><span class="task">Баг-репорты</span><span class="arrow">→</span><span class="task">Smoke-тест</span></div></div>
+    <p class="flow-note">Шлюз «требования утверждены? — нет» → возврат аналитику. Шлюз «дефекты найдены? — да» → баг-репорты в разработку. Шлюз «прод стабилен? — нет» → откат релиза. process цикличен: разбор метрик пополняет бэклог.</p>
+  </section>
+
+  <!-- 9. БАЗА ДАННЫХ -->
+  <section class="slide">
+    <div class="slide-num">9 / 10</div>
+    <h2><span class="step">9</span>База данных: сущности и связи</h2>
+    <p class="lead">PostgreSQL: 11 основных таблиц + 7 связующих = 18 таблиц (ER → реляционная модель)</p>
+    <div class="er-grid">
+      <div class="er-box"><b>trainee</b>Тренирующийся: имя, email, рост, вес, цель, FK→league, FK→gym</div>
+      <div class="er-box"><b>trainer</b>Тренер: специализация, опыт, FK→gym, FK→league</div>
+      <div class="er-box"><b>challenge</b>Челлендж: тип цели, награда, даты, FK→trainer</div>
+      <div class="er-box"><b>community</b>Сообщество: тип доступа, FK→gym</div>
+      <div class="er-box"><b>gym</b>Зал: адрес, город, координаты, FK→brand</div>
+      <div class="er-box"><b>league</b>Лига: даты, статус</div>
+      <div class="er-box"><b>workout_program</b>Программа: длительность, уровень, FK→trainer</div>
+      <div class="er-box"><b>exercise</b>Упражнение: техника, инвентарь, мышцы, видео</div>
+      <div class="er-box"><b>brand / owner</b>Бренд сети залов и его владелец (ИНН)</div>
+      <div class="er-box"><b>administrator</b>Администратор зала: роль, FK→gym</div>
+      <div class="er-box link"><b>challenge_participation</b>M:N тренирующийся ↔ челлендж</div>
+      <div class="er-box link"><b>trainee_trainer</b>M:N тренирующийся ↔ тренер</div>
+      <div class="er-box link"><b>community_member / trainer_community</b>M:N участники ↔ сообщества</div>
+      <div class="er-box link"><b>trainer_program / program_exercise</b>M:N тренер ↔ программы ↔ упражнения</div>
+      <div class="er-box link"><b>trainer_challenge</b>M:N тренер ↔ челлендж</div>
+    </div>
+    <p class="flow-note">Правила отображения: сущность → таблица · связь 1:N → внешний ключ на стороне «N» · связь M:N → связующая таблица с составным PK · необязательные связи → FK с NULL.</p>
+  </section>
+
+  <!-- 10. ЗАКЛЮЧЕНИЕ -->
+  <section class="slide">
+    <div class="slide-num">10 / 10</div>
+    <h2><span class="step">10</span>Заключение</h2>
+    <h3>Итоги</h3>
+    <ul>
+      <li>FitLink — фитнес-приложение, где <b>социальные механики — ядро продукта</b>, а не надстройка</li>
+      <li>Чёткий план: 4 этапа, 5 вех (M0–M4), измеримые критерии выхода из каждого этапа</li>
+      <li>Продуманная модель монетизации: freemium + Pro + Team + B2B; соцмеханики бесплатно навсегда</li>
+      <li>Техническая база готова: реляционная модель БД (18 таблиц), BPMN-процессы проекта и спринтов</li>
+    </ul>
+    <h3>Ключевые метрики успеха</h3>
+    <p><span class="tag">D14 ≥ 35%</span><span class="tag">≥50% пользователей с другом</span><span class="tag">Completion челленджей ≥ 60%</span><span class="tag">Pro-конверсия 4–6%</span><span class="tag">≥40% регистраций по приглашениям</span></p>
+    <h3>Планы по развитию</h3>
+    <ul>
+      <li><b>Ближайшие 30 дней:</b> 15 интервью → бенчмаркинг → прототипы → партнёрства с 2–3 залами</li>
+      <li><b>Этап 2:</b> лиги, сезоны, Battle Pass, публичный запуск</li>
+      <li><b>Этап 3:</b> AI-анализ техники, панель тренера, B2B-контракты с сетями залов</li>
+    </ul>
+    <h3>Главные риски и меры</h3>
+    <p>Накрутка в лигах → анти-чит и модерация · выгорание от геймификации → дисциплина «2–3 механики» + A/B · приватность данных здоровья → минимизация и on-device AI</p>
+    <p class="flow-note" style="margin-top:24px">Спасибо за внимание! FitLink — Чирков Михаил.</p>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Назад</button>
+  <div class="dots" id="dots"></div>
+  <span class="counter" id="counter"></span>
+  <button id="next">Вперёд →</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsBox = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  });
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === current));
+    Array.from(dotsBox.children).forEach((d, j) => d.classList.toggle('on', j === current));
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    slides[current].scrollTop = 0;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+
+  go(0);
+</script>
+</body>
+</html>
