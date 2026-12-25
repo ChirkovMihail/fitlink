@@ -115,6 +115,7 @@
     background: transparent; border: 1.5px dashed var(--accent3); color: var(--accent3);
   }
   .flow-note { font-size: 14px; color: var(--text-dim); margin-top: 12px; }
+  .stage-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
   .arrow { color: var(--text-dim); font-size: 18px; align-self: center; }
   /* ER */
   .er-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -258,15 +259,37 @@
   <!-- 8. BPMN -->
   <section class="slide">
     <div class="slide-num">8 / 10</div>
-    <h2><span class="step">8</span>BPMN-схема: процесс разработки</h2>
-    <p class="lead">Цикл «задача из бэклога → релиз → разбор метрик», дорожки по ролям</p>
+    <h2><span class="step">8</span>BPMN-схемы: процесс разработки и ведение проекта</h2>
+    <p class="lead">Два уровня: спринтовый цикл «задача → релиз → разбор метрик» и высокоуровневое ведение проекта (этапы 0–3, шлюзы M0–M4)</p>
     <div class="lane"><div class="lane-name">Проект-<br>менеджер</div><div class="lane-tasks"><span class="task">Старт спринта</span><span class="arrow">→</span><span class="task">Приоритизация бэклога (D1/D7/D14)</span><span class="arrow">→</span><span class="task">Планирование спринта</span><span class="arrow">→</span><span class="task gateway">Требования утверждены?</span><span class="arrow">→</span><span class="task">Разбор метрик</span><span class="arrow">→</span><span class="task">Задача закрыта ✓</span></div></div>
     <div class="lane"><div class="lane-name">Аналитик</div><div class="lane-tasks"><span class="task">Уточнение требований</span><span class="arrow">→</span><span class="task">ТЗ и user stories с критериями</span></div></div>
     <div class="lane"><div class="lane-name">Backend</div><div class="lane-tasks"><span class="task">API и бизнес-логика</span><span class="arrow">→</span><span class="task">Код-ревью, юнит-тесты</span><span class="arrow">→</span><span class="task">Исправление дефектов</span></div></div>
     <div class="lane"><div class="lane-name">Frontend</div><div class="lane-tasks"><span class="task">UI: мобайл, веб-панель</span><span class="arrow">→</span><span class="task">Код-ревью</span><span class="arrow">→</span><span class="task">Исправление дефектов</span></div></div>
     <div class="lane"><div class="lane-name">DevOps</div><div class="lane-tasks"><span class="task">CI: сборка, тестовый стенд</span><span class="arrow">→</span><span class="task">CD: прод</span><span class="arrow">→</span><span class="task gateway">Прод стабилен?</span><span class="arrow">→</span><span class="task">Откат релиза</span><span class="arrow">→</span><span class="task">Мониторинг</span></div></div>
     <div class="lane"><div class="lane-name">Тестировщик</div><div class="lane-tasks"><span class="task">Тестирование по критериям</span><span class="arrow">→</span><span class="task gateway">Дефекты?</span><span class="arrow">→</span><span class="task">Баг-репорты</span><span class="arrow">→</span><span class="task">Smoke-тест</span></div></div>
-    <p class="flow-note">Шлюз «требования утверждены? — нет» → возврат аналитику. Шлюз «дефекты найдены? — да» → баг-репорты в разработку. Шлюз «прод стабилен? — нет» → откат релиза. process цикличен: разбор метрик пополняет бэклог.</p>
+    <p class="flow-note">Шлюз «требования утверждены? — нет» → возврат аналитику. Шлюз «дефекты найдены? — да» → баг-репорты в разработку. Шлюз «прод стабилен? — нет» → откат релиза. Процесс цикличен: разбор метрик пополняет бэклог.</p>
+    <h3 style="margin-top:26px">Уровень проекта: ведение FitLink (этапы 0–3 и шлюзы M0–M4)</h3>
+    <div class="stage-flow">
+      <span class="task">Инициация проекта</span><span class="arrow">→</span>
+      <span class="task">Бюджет, команда, план этапов 0–3</span><span class="arrow">→</span>
+      <span class="task">Этап 0 · Discovery</span><span class="arrow">→</span>
+      <span class="task gateway">M0: Discovery пройден?</span><span class="arrow">→</span>
+      <span class="task">Этап 1 · MVP</span><span class="arrow">→</span>
+      <span class="task gateway">M1: бета достигла целей?</span><span class="arrow">→</span>
+      <span class="task">Этап 2 · Геймификация</span><span class="arrow">→</span>
+      <span class="task gateway">M2: публичный запуск?</span><span class="arrow">→</span>
+      <span class="task">Этап 3 · AI и B2B</span><span class="arrow">→</span>
+      <span class="task gateway">M4: B2B-контракт подписан?</span><span class="arrow">→</span>
+      <span class="task">Проект в устойчивой эксплуатации ✓</span>
+    </div>
+    <p class="flow-note">При ответе «Нет» на шлюзе команда корректирует текущий этап (исследования, бэклог по данным беты, механики после A/B, B2B-оффер), а не начинает следующий.</p>
+    <table style="margin-top:12px">
+      <tr><th>Этап</th><th>ПМ</th><th>Аналитик</th><th>Backend</th><th>Frontend</th><th>QA</th><th>DevOps</th></tr>
+      <tr><td><b>0. Discovery</b></td><td>Бюджет, команда, ТЗ MVP</td><td>Интервью 15–20, бенчмаркинг, CJM</td><td>—</td><td>Прототип ключевого сценария</td><td>Юзабилити-тесты</td><td>Инфраструктура, CI/CD</td></tr>
+      <tr><td><b>1. MVP</b></td><td>Вехи, бета-запуск</td><td>Дашборд D1/D7/D14</td><td>API, стрики, офлайн-синхронизация, соцслой</td><td>Мобильный клиент, офлайн, лента</td><td>Тест-планы, бета 200–500</td><td>Стенд, мониторинг, релизы беты</td></tr>
+      <tr><td><b>2. Геймификация</b></td><td>Публичный запуск</td><td>A/B-платформа, эксперименты</td><td>Лиги, сезоны, battle pass, анти-чит</td><td>UI лиг, групп, залов, рекордов</td><td>Регресс механик</td><td>Масштабирование</td></tr>
+      <tr><td><b>3. AI и B2B</b></td><td>Пилоты с сетями, контракт</td><td>Анализ пилотов, юнит-экономика</td><td>Панель тренера, биллинг, AI-сервисы</td><td>UI AI-фич, веб-панель тренера</td><td>Приёмка AI-фич и пилотов</td><td>ML-инфраструктура</td></tr>
+    </table>
   </section>
 
   <!-- 9. БАЗА ДАННЫХ -->
